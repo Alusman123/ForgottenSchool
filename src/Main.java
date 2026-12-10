@@ -22,9 +22,15 @@ abstract class Ending {
 class GoodEnding extends Ending {
     @Override
     void showEnding() {
-        System.out.println("\n       ENDING 1: THE ROAD TO SAFETY");
-        System.out.println("You decided not to enter the school.");
-        System.out.println("You and your friends went home safely.");
+        System.out.println("\n========== ENDING 1: THE ONE WHO STAYED ==========");
+        System.out.println("You decided not to run away.");
+        System.out.println("While your friends hesitated at the school gate, you went back inside.");
+        System.out.println("You found them trapped in the old classroom, too scared to move.");
+        System.out.println("You held their hands and led them out, one by one.");
+        System.out.println("The school bell rang for the last time, and then everything went silent.");
+        System.out.println("You all walked home together, alive, and no one was left behind.");
+        System.out.println("You were scared too, but you chose to be brave for your friends.");
+        System.out.println("=====================================================");
     }
 }
 
