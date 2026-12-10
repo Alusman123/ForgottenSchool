@@ -22,7 +22,7 @@ abstract class Ending {
 class GoodEnding extends Ending {
     @Override
     void showEnding() {
-        System.out.println("\n       ENDING 1: GOOD");
+        System.out.println("\n       ENDING 1: THE ROAD TO SAFETY");
         System.out.println("You decided not to enter the school.");
         System.out.println("You and your friends went home safely.");
     }
@@ -31,7 +31,7 @@ class GoodEnding extends Ending {
 class SelfishEnding extends Ending {
     @Override
     void showEnding() {
-        System.out.println("\n      ENDING 2: SELFISH");
+        System.out.println("\n      ENDING 2: A SELFISH ESCAPE");
         System.out.println("You escaped without looking for your friends.");
         System.out.println("You were safe, but your friends are still missing.");
     }
@@ -40,7 +40,7 @@ class SelfishEnding extends Ending {
 class BadEnding extends Ending {
     @Override
     void showEnding() {
-        System.out.println("\n        ENDING 3: BAD");
+        System.out.println("\n        ENDING 3: BAD LUCK");
         System.out.println("You entered the classroom to hide.");
         System.out.println("The door closed, and you could not find a way out.");
     }
@@ -49,7 +49,7 @@ class BadEnding extends Ending {
 class HappyEnding extends Ending {
     @Override
     void showEnding() {
-        System.out.println("\n       ENDING 4: HAPPY");
+        System.out.println("\n       ENDING 4: NO ONE LEFT BEHIND");
         System.out.println("You used the key to unlock the exit.");
         System.out.println("You and your friends escaped safely together.");
     }
