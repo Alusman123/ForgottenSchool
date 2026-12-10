@@ -3,14 +3,11 @@ import java.util.Scanner;
 // ENCAPSULATION
 class Player {
     private String name;
-
-    public Player(String name) {
-        this.name = name;
-    }
-
-    public String getName() {
-        return name;
-    }
+    private int fear = 0;
+    public Player(String name) { this.name = name; }
+    public String getName() { return name; }
+    public int getFear() { return fear; }
+    public void addFear(int amount) { fear += amount; }
 }
 
 // ABSTRACTION
@@ -20,8 +17,7 @@ abstract class Ending {
 
 // INHERITANCE AND POLYMORPHISM
 class GoodEnding extends Ending {
-    @Override
-    void showEnding() {
+    @Override void showEnding() {
         System.out.println("\n========== ENDING 1: THE ONE WHO STAYED ==========");
         System.out.println("You decided not to run away.");
         System.out.println("While your friends hesitated at the school gate, you went back inside.");
@@ -35,27 +31,25 @@ class GoodEnding extends Ending {
 }
 
 class SelfishEnding extends Ending {
-    @Override
-    void showEnding() {
-        System.out.println("\n      ENDING 2: A SELFISH ESCAPE");
+    @Override void showEnding() {
+        System.out.println("\n ENDING 2: A SELFISH ESCAPE");
         System.out.println("You escaped without looking for your friends.");
         System.out.println("You were safe, but your friends are still missing.");
     }
 }
 
 class BadEnding extends Ending {
-    @Override
-    void showEnding() {
-        System.out.println("\n        ENDING 3: BAD LUCK");
+    @Override void showEnding() {
+        System.out.println("\n ENDING 3: BAD LUCK");
         System.out.println("You entered the classroom to hide.");
         System.out.println("The door closed, and you could not find a way out.");
+        System.out.println("Your fear reached 100. You panicked and froze.");
     }
 }
 
 class HappyEnding extends Ending {
-    @Override
-    void showEnding() {
-        System.out.println("\n       ENDING 4: NO ONE LEFT BEHIND");
+    @Override void showEnding() {
+        System.out.println("\n ENDING 4: NO ONE LEFT BEHIND");
         System.out.println("You used the key to unlock the exit.");
         System.out.println("You and your friends escaped safely together.");
     }
@@ -63,7 +57,6 @@ class HappyEnding extends Ending {
 
 // MAIN CLASS
 public class Main {
-
     static Scanner sc = new Scanner(System.in);
     static Player player;
 
@@ -71,7 +64,7 @@ public class Main {
         while (true) {
             if (!sc.hasNextInt()) {
                 System.out.println("Invalid input! Please enter a number.");
-                sc.next(); 
+                sc.next();
             } else {
                 int choice = sc.nextInt();
                 if (choice >= min && choice <= max) {
@@ -79,7 +72,6 @@ public class Main {
                 }
                 System.out.println("Invalid choice! Please enter a number between " + min + " and " + max + ".");
             }
-
             System.out.print("Enter your choice: ");
         }
     }
@@ -122,17 +114,13 @@ public class Main {
     }
 
     static void classroom() {
-
         System.out.println("\nYou entered the classroom.");
         System.out.println("Suddenly, you heard a strange noise.");
-
         System.out.println("\nWhat will you do?");
         System.out.println("[1] Hide under the table");
         System.out.println("[2] Run down the hallway");
         System.out.print("Enter your choice: ");
-
-        int choice = getValidChoice(1,2);
-
+        int choice = getValidChoice(1, 2);
         if (choice == 1) {
             hide();
         } else if (choice == 2) {
@@ -143,18 +131,14 @@ public class Main {
     }
 
     static void hide() {
-
         System.out.println("\nYou hid under the table.");
         System.out.println("After a while, everything became quiet.");
         System.out.println("You noticed a small key on the floor.");
-
         System.out.println("\nWhat will you do?");
         System.out.println("[1] Look for your missing friends");
         System.out.println("[2] Escape by yourself");
         System.out.print("Enter your choice: ");
-
-        int choice = getValidChoice(1,2);
-
+        int choice = getValidChoice(1, 2);
         if (choice == 1) {
             findFriend();
         } else if (choice == 2) {
@@ -165,16 +149,12 @@ public class Main {
     }
 
     static void findFriend() {
-
         System.out.println("\nYou searched the nearby rooms.");
         System.out.println("Finally, you found your missing friends!");
         System.out.println("Together, you found a locked exit door.");
-
         System.out.println("\n[1] Use the key and leave together");
         System.out.print("Enter your choice: ");
-
-        int choice = getValidChoice(1,1);
-
+        int choice = getValidChoice(1, 1);
         if (choice == 1) {
             ending4();
         } else {
@@ -182,18 +162,19 @@ public class Main {
         }
     }
 
+    // * DITO LANG YUNG BAGONG FEAR METER *
     static void run() {
-
         System.out.println("\nYou ran down the hallway.");
+        player.addFear(50);
+        System.out.println("Fear: " + player.getFear() + "/100");
         System.out.println("You noticed a strange figure in the shadows.");
-
         System.out.println("\nWhat will you do?");
         System.out.println("[1] Hide inside a classroom");
         System.out.print("Enter your choice: ");
-
-        int choice = getValidChoice(1,1);
-
+        int choice = getValidChoice(1, 1);
         if (choice == 1) {
+            player.addFear(50);
+            System.out.println("Fear: " + player.getFear() + "/100");
             ending3();
         } else {
             System.out.println("Invalid choice.");
@@ -201,23 +182,9 @@ public class Main {
     }
 
     // POLYMORPHISM
-    static void displayEnding(Ending ending) {
-        ending.showEnding();
-    }
-
-    static void ending1() {
-        displayEnding(new GoodEnding());
-    }
-
-    static void ending2() {
-        displayEnding(new SelfishEnding());
-    }
-
-    static void ending3() {
-        displayEnding(new BadEnding());
-    }
-
-    static void ending4() {
-        displayEnding(new HappyEnding());
-    }
+    static void displayEnding(Ending ending) { ending.showEnding(); }
+    static void ending1() { displayEnding(new GoodEnding()); }
+    static void ending2() { displayEnding(new SelfishEnding()); }
+    static void ending3() { displayEnding(new BadEnding()); }
+    static void ending4() { displayEnding(new HappyEnding()); }
 }
