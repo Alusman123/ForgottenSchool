@@ -85,33 +85,39 @@ public class Main {
     }
 
     public static void main(String[] args) {
+        while (true) {
+            System.out.println(" THE FORGOTTEN SCHOOL");
+            System.out.print("\nEnter your name: ");
+            String name = sc.nextLine();
+            if (name.isEmpty()) name = sc.nextLine();
+            player = new Player(name);
 
-        System.out.println("        THE FORGOTTEN SCHOOL");
+            System.out.println("\nWelcome, " + player.getName() + "!");
+            System.out.println("You and your 2 friends found an abandoned school.");
+            System.out.println("You decided to explore the place.");
+            System.out.println("\nDo you want to enter?");
+            System.out.println("[1] Yes");
+            System.out.println("[2] No");
+            System.out.print("Enter your choice: ");
+            int choice = getValidChoice(1, 2);
+            if (choice == 1) {
+                classroom();
+            } else if (choice == 2) {
+                ending1();
+            } else {
+                System.out.println("Invalid choice.");
+            }
 
-        System.out.print("\nEnter your name: ");
-        String name = sc.nextLine();
-
-        player = new Player(name);
-
-        System.out.println("\nWelcome, " + player.getName() + "!");
-        System.out.println("You and your 2 friends found an abandoned school.");
-        System.out.println("You decided to explore the place.");
-
-        System.out.println("\nDo you want to enter?");
-        System.out.println("[1] Yes");
-        System.out.println("[2] No");
-        System.out.print("Enter your choice: ");
-
-        int choice = getValidChoice(1,2);
-
-        if (choice == 1) {
-            classroom();
-        } else if (choice == 2) {
-            ending1();
-        } else {
-            System.out.println("Invalid choice.");
+            System.out.println("\nDo you want to play again?");
+            System.out.println("[1] Yes, play again");
+            System.out.println("[2] No, exit");
+            System.out.print("Enter your choice: ");
+            int again = getValidChoice(1, 2);
+            if (again == 2) {
+                System.out.println("\nThanks for playing, " + player.getName() + "!");
+                break;
+            }
         }
-
         sc.close();
     }
 
