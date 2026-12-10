@@ -61,13 +61,21 @@ public class Main {
     static Scanner sc = new Scanner(System.in);
     static Player player;
 
-    static int getValidChoice() {
-        while (!sc.hasNextInt()) {
-            System.out.println("Invalid input! Please enter a number.");
-            sc.next(); 
+    static int getValidChoice(int min, int max) {
+        while (true) {
+            if (!sc.hasNextInt()) {
+                System.out.println("Invalid input! Please enter a number.");
+                sc.next(); 
+            } else {
+                int choice = sc.nextInt();
+                if (choice >= min && choice <= max) {
+                    return choice;
+                }
+                System.out.println("Invalid choice! Please enter a number between " + min + " and " + max + ".");
+            }
+
             System.out.print("Enter your choice: ");
         }
-        return sc.nextInt();
     }
 
     public static void main(String[] args) {
@@ -88,7 +96,7 @@ public class Main {
         System.out.println("[2] No");
         System.out.print("Enter your choice: ");
 
-        int choice = getValidChoice();
+        int choice = getValidChoice(1,2);
 
         if (choice == 1) {
             classroom();
@@ -111,7 +119,7 @@ public class Main {
         System.out.println("[2] Run down the hallway");
         System.out.print("Enter your choice: ");
 
-        int choice = getValidChoice();
+        int choice = getValidChoice(1,2);
 
         if (choice == 1) {
             hide();
@@ -133,7 +141,7 @@ public class Main {
         System.out.println("[2] Escape by yourself");
         System.out.print("Enter your choice: ");
 
-        int choice = getValidChoice();
+        int choice = getValidChoice(1,2);
 
         if (choice == 1) {
             findFriend();
@@ -153,7 +161,7 @@ public class Main {
         System.out.println("\n[1] Use the key and leave together");
         System.out.print("Enter your choice: ");
 
-        int choice = getValidChoice();
+        int choice = getValidChoice(1,1);
 
         if (choice == 1) {
             ending4();
@@ -171,7 +179,7 @@ public class Main {
         System.out.println("[1] Hide inside a classroom");
         System.out.print("Enter your choice: ");
 
-        int choice = getValidChoice();
+        int choice = getValidChoice(1,1);
 
         if (choice == 1) {
             ending3();
