@@ -212,7 +212,7 @@ public class Main {
         System.out.println("1. Bombay, Ejhay Joshua C.");
         System.out.println("2. Odo, Chelcy Anne S.");
         System.out.println("3. Gabriel, Alia B.");
-        System.out.println("Thank you for playing!");
+        System.out.println("Thank you for playing! The Forgotten School");
         System.out.println("===========================");
         }
     }
