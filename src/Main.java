@@ -182,9 +182,37 @@ public class Main {
     }
 
     // POLYMORPHISM
-    static void displayEnding(Ending ending) { ending.showEnding(); }
-    static void ending1() { displayEnding(new GoodEnding()); }
-    static void ending2() { displayEnding(new SelfishEnding()); }
-    static void ending3() { displayEnding(new BadEnding()); }
-    static void ending4() { displayEnding(new HappyEnding()); }
-}
+    static void displayEnding(Ending ending) {
+        ending.showEnding();
+    }
+
+    static void ending1() {
+        displayEnding(new GoodEnding());
+        showCredits();
+    }
+
+    static void ending2() {
+        displayEnding(new SelfishEnding());
+        showCredits();
+    }
+
+    static void ending3() {
+        displayEnding(new BadEnding());
+        showCredits();
+    }
+
+    static void ending4() {
+        displayEnding(new HappyEnding());
+        showCredits();
+    }
+    static void showCredits() {
+        System.out.println("\n==========CREDITS==========");
+        System.out.println("Game: The Forgotten School");
+        System.out.println("Developed by:");
+        System.out.println("1. Bombay, Ejhay Joshua C.");
+        System.out.println("2. Odo, Chelcy Anne S.");
+        System.out.println("3. Gabriel, Alia B.");
+        System.out.println("Thank you for playing!");
+        System.out.println("===========================");
+        }
+    }
